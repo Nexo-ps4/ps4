@@ -112,6 +112,19 @@ hr {
     color: #ffffff;
 }
 
+@media (max-width: 760px) {
+    h1 {
+        font-size: 18px;
+        padding: 0 12px;
+    }
+
+    .manual-btn {
+        top: auto;
+        bottom: 18px;
+        right: 18px;
+    }
+}
+
 @media (orientation: portrait) {
     body {
         background-size: 100% 100%, 100% 780px;
