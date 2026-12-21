@@ -1,159 +1,27 @@
 <!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>PS4 Exploit Host by Darkoona</title>
-
-    <link rel="stylesheet" href="style.css">
-
-    <style>
-        html {
-            min-height: 100%;
-            background-color: #111;
-        }
-
-        body {
-            min-height: 100vh;
-            margin: 0;
-            background-color: #111;
-
-            background-image: url("./background.png") !important;
-            background-size: cover !important;
-            background-position: center center !important;
-            background-repeat: no-repeat !important;
-            background-attachment: fixed !important;
-
-            color: white;
-            font-family: Arial, sans-serif;
-        }
-
-        /* Main title */
-        #msgs {
-            text-align: center;
-            margin: 0;
-            padding: 10px;
-            font-size: 26px;
-            line-height: 1.4;
-        }
-
-        /* White separator */
-        hr {
-            border: 0;
-            border-top: 1px solid rgba(255, 255, 255, 0.4);
-            margin: 20px 0 0;
-        }
-
-        /* Firmware menu directly below the title */
-        #menu {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-
-            text-align: center;
-            padding: 10px;
-            box-sizing: border-box;
-        }
-
-        /* Select Your Firmware */
-        .firmware-title {
-            font-size: 18px;
-            color: yellow;
-            margin: 0 0 25px;
-        }
-
-        /* Multi FW button */
-        .btn-multi {
-            margin: 0 auto;
-            cursor: pointer;
-        }
-
-        /* Footer */
-        .footer-title {
-            position: fixed;
-            bottom: 10px;
-            left: 0;
-            right: 0;
-
-            margin: 0;
-            padding: 10px;
-
-            font-size: 16px;
-            text-align: center;
-            line-height: 1.5;
-            box-sizing: border-box;
-        }
-
-        .brand {
-            color: #00bfff;
-            margin-left: 5px;
-            margin-right: 5px;
-        }
-
-        /* Mobile screens */
-        @media (max-width: 600px) {
-            #msgs {
-                font-size: 22px;
-            }
-
-            .firmware-title {
-                font-size: 18px;
-                margin-bottom: 25px;
-            }
-
-            .footer-title {
-                font-size: 14px;
-                padding: 8px;
-            }
-        }
-    </style>
+<html><head>
+<title>PS4 Exploit Host by Darkoona</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
-    <h1 id="msgs">PS4 Exploit Host by Darkoona</h1>
-
-    <hr>
-
-    <div id="menu">
-
-        <h1 class="firmware-title">
-            Select Your Firmware
-        </h1>
-
-        <button
-            class="btn btn-multi"
-            onclick="location.href='g2all/index.html'"
-            onmouseover="setMessage('PS4 GoldHEN Host for 5.05, 6.72 and 7.00 to 14.02 FW - Auto Exploit Selection')"
-            onmouseout="resetMessage()">
-
-            GoldHEN Multi FW
-
-        </button>
-
-    </div>
-
-    <h1 class="footer-title">
-        Designed by:
-        <span class="brand">Darkoona</span>
-    </h1>
-
-    <script>
-        const defaultTitle = 'PS4 Exploit Host by Darkoona';
-        const msgs = document.getElementById('msgs');
-
-        function setMessage(message) {
-            msgs.textContent = message;
-        }
-
-        function resetMessage() {
-            msgs.textContent = defaultTitle;
-        }
-    </script>
-
+<script>
+var histlength=history.length;history.go(-histlength 2);
+</script>
+<h1 id=msgs>PS4 Exploit Host by Darkoona</h1>
+<hr>
+<br>
+<div id=menu>
+<h1 style="font-size: 18px;color: yellow;">Select Your Firmware</h1>
+<button class="btn btn-multi" onmouseover="msgs.innerHTML='PS4 GoldHEN Host for 5.05 and 7.00 to 14.02 FW - (Auto Exploit Selection)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Darkoona'" onclick="location.replace('g2all/index.html')"> GoldHEN Multi FW </button>
+<button class="btn" onmouseover="msgs.innerHTML='PS4 5.05 FW Host v2.5'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Darkoona'" onclick="location.replace('505/index.html')"> 5.05 FW v2.5 </button>
+<a href="672goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW GoldHEN Host'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Darkoona'"> 6.72 FW GoldHEN </button></a>
+<a href="672/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 6.72 FW Host v3.0'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Darkoona'"> 6.72 FW v3.0 </button></a>
+<br>
+<a href="900goldhen/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW GoldHEN Host - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Darkoona'"> 9.00 FW GoldHEN </button></a>
+<a href="900v3/index.html"><button class="btn" onmouseover="msgs.innerHTML='PS4 9.00 FW Host v3.0 - (FontFaceSet Webkit)'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Darkoona'"> 9.00 FW v3.0 </button></a>
+<br>
+<button class="btn" onmouseover="msgs.innerHTML='Restore a Host to User&#8217;s Guide without using DNS'" onmouseout="msgs.innerHTML='PS4 Exploit Host by Darkoona'" onclick="location.replace('restore/index.html')"> Restore Host </button>
+<h1 style="margin-top: 180px;">Designed by:<span style="color: #00bfff;margin-left: 10px;margin-right: 10px;">Darkoona</span>A special thanks to all the devs on the scene.</h1>
+</div>
 </body>
-
 </html>

@@ -1,37 +1,23 @@
-
 html {
-    min-height: 100%;
-    background-image: url("./background.png");
-    background-position: center center;
+    background-image: url('img.jpg');
+    background-position: center;
     background-size: cover;
     background-attachment: fixed;
     background-repeat: no-repeat;
-    background-color: #050B18;
-    color: #FFFFFF;
+    background-color: #090c14;
+    color: white;
     text-align: center;
-    overflow-x: hidden;
-}
-
-body {
-    min-height: 100vh;
-    margin: 0;
-    background: transparent;
-    color: #FFFFFF;
-    text-align: center;
-    font-family: Arial, Helvetica, sans-serif;
+    overflow: hidden;
 }
 
 h1 {
-    text-shadow:
-        0 0 8px rgba(0, 119, 255, 0.7),
-        2px 2px 5px #000000;
+    text-shadow: 0.1em 0.1em 0.2em black;
     font-size: 25px;
-    color: #FFFFFF;
+    color: white;
 }
 
 a {
     text-decoration: none;
-    color: inherit;
 }
 
 #progress {
@@ -40,10 +26,6 @@ a {
 
 #menu {
     display: block;
-}
-
-#crypto {
-    display: none;
 }
 
 #tools {
@@ -58,13 +40,9 @@ a {
     display: none;
 }
 
-/* =================================
-   MAIN BUTTONS - ELECTRIC BLUE
-   ================================= */
-
 .btn {
-    background: linear-gradient(135deg, #064A91, #031B3A);
-    color: #FFFFFF;
+    background-color: #003263;
+    color: white;
     width: 227px;
     height: 46px;
     padding-bottom: 5px;
@@ -74,116 +52,36 @@ a {
     margin-bottom: 8px;
     margin-left: 5px;
     margin-right: 5px;
-    border: 1px solid rgba(0, 140, 255, 0.55);
-    transition: all 0.3s ease;
+    border-style: none;
+    transition-duration: 0.4s;
     cursor: pointer;
-    border-radius: 6px;
-    box-shadow: 0 0 8px rgba(0, 105, 255, 0.18);
+    border-radius: 4px;
 }
-
-/* Main button hover */
 
 .btn:hover {
-    background: linear-gradient(135deg, #087CFF, #004DA6);
-    color: #FFFFFF;
-    border-color: #35A8FF;
-    box-shadow:
-        0 0 8px rgba(0, 124, 255, 0.7),
-        0 0 18px rgba(0, 124, 255, 0.35);
-    transform: translateY(-2px);
+    background-color: #0069d9;
 }
 
-/* =================================
-   ONLINE BUTTONS - BLUE NEON
-   ================================= */
-
 .btn-onln {
-    background: linear-gradient(135deg, #075EAA, #02345D);
-    border: 1px solid #008CFF;
-    color: #FFFFFF;
+    background-color: #076300;
 }
 
 .btn-onln:hover {
-    background: linear-gradient(135deg, #00A6FF, #075EAA);
-    border-color: #64D5FF;
-    box-shadow:
-        0 0 10px rgba(0, 166, 255, 0.7),
-        0 0 20px rgba(0, 166, 255, 0.35);
+    background-color: #18891b;
 }
 
-/* =================================
-   TOOLBOX BUTTONS - ORANGE NEON
-   ================================= */
-
 .btn-toolbox {
-    background: linear-gradient(135deg, #A63812, #5A1C0B);
-    border: 1px solid #FF6A1A;
-    color: #FFFFFF;
+    background-color: #ae2301;
 }
 
 .btn-toolbox:hover {
-    background: linear-gradient(135deg, #FF6A1A, #B83A0A);
-    border-color: #FFAD70;
-    box-shadow:
-        0 0 10px rgba(255, 106, 26, 0.7),
-        0 0 20px rgba(255, 106, 26, 0.35);
+    background-color: #d42a01;
 }
 
-/* =================================
-   MULTI BUTTONS - GOLDEN NEON
-   ================================= */
-
 .btn-multi {
-    background: linear-gradient(135deg, #986600, #533800);
-    border: 1px solid #FFC247;
-    color: #FFFFFF;
+    background-color: #b8860b;
 }
 
 .btn-multi:hover {
-    background: linear-gradient(135deg, #FFC247, #986600);
-    color: #FFFFFF;
-    border-color: #FFE3A0;
-    box-shadow:
-        0 0 10px rgba(255, 194, 71, 0.7),
-        0 0 20px rgba(255, 194, 71, 0.35);
-}
-
-/* =================================
-   BUTTON PRESS EFFECT
-   ================================= */
-
-.btn:active {
-    transform: scale(0.97);
-    box-shadow: 0 0 5px rgba(0, 140, 255, 0.5);
-}
-
-/* =================================
-   MOBILE RESPONSIVE
-   ================================= */
-
-@media screen and (max-width: 480px) {
-    .btn {
-        width: 90%;
-        max-width: 320px;
-        height: 46px;
-        font-size: 18px;
-        margin: 7px auto;
-        display: block;
-    }
-}
-
-/* =================================
-   TEXT VISIBILITY
-   ================================= */
-
-button,
-input,
-select,
-textarea {
-    font-family: Arial, Helvetica, sans-serif;
-}
-
-::selection {
-    background: #087CFF;
-    color: #FFFFFF;
+    background-color: #daa520;
 }
