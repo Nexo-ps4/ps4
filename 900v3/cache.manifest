@@ -1,8 +1,9 @@
 CACHE MANIFEST 
-# v4
+# v5
 
 CACHE: 
 ../GoldHEN.svg
+../anubis.png
 ../style.css
 app2usb.bin
 backup.bin
