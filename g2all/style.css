@@ -40,6 +40,27 @@ body {
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    width: 225px;
+    height: 480px;
+    z-index: 0;
+    pointer-events: none;
+    background: url("anubis.png") left bottom / contain no-repeat;
+}
+
+body::before {
+    left: 24px;
+}
+
+body::after {
+    right: 24px;
+    transform: scaleX(-1);
+}
+
 h1 {
     position: relative;
     z-index: 1;
@@ -55,6 +76,8 @@ a {
 }
 
 hr {
+    position: relative;
+    z-index: 1;
     width: 92%;
     margin-left: auto;
     margin-right: auto;
@@ -68,10 +91,10 @@ hr {
     position: absolute;
     top: 100%;
     left: 50%;
-    width: 380px;
-    height: 380px;
-    margin-top: 37px;
-    margin-left: -190px;
+    width: 440px;
+    height: 440px;
+    margin-top: 20px;
+    margin-left: -220px;
     z-index: -1;
     pointer-events: none;
     background:
@@ -110,6 +133,41 @@ hr {
     background: rgba(181, 43, 67, 0.55);
     border-color: #d9415c;
     color: #ffffff;
+}
+
+@media (max-width: 760px) {
+    h1 {
+        font-size: 18px;
+        padding: 0 12px;
+    }
+
+    #msgs::after {
+        width: 340px;
+        height: 340px;
+        margin-left: -170px;
+        background-size: 250px 250px, 100% 100%;
+    }
+
+    body::before,
+    body::after {
+        width: 115px;
+        height: 245px;
+        opacity: 0.85;
+    }
+
+    body::before {
+        left: 0;
+    }
+
+    body::after {
+        right: 0;
+    }
+
+    .manual-btn {
+        top: auto;
+        bottom: 18px;
+        right: 18px;
+    }
 }
 
 @media (orientation: portrait) {

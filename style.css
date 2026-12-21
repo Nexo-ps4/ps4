@@ -15,6 +15,19 @@ body {
     overflow-x: hidden;
     background-color: #080809;
     background-image:
+        url("GoldHEN.svg"),
+        radial-gradient(circle closest-side,
+            rgba(108, 23, 42, 1.000) 0%,
+            rgba(108, 23, 42, 0.968) 10%,
+            rgba(108, 23, 42, 0.876) 20%,
+            rgba(108, 23, 42, 0.739) 30%,
+            rgba(108, 23, 42, 0.578) 40%,
+            rgba(108, 23, 42, 0.414) 50%,
+            rgba(108, 23, 42, 0.265) 60%,
+            rgba(108, 23, 42, 0.146) 70%,
+            rgba(108, 23, 42, 0.062) 80%,
+            rgba(108, 23, 42, 0.015) 90%,
+            rgba(108, 23, 42, 0.000) 100%),
         linear-gradient(
             90deg,
             #080809 0%,
@@ -33,37 +46,33 @@ body {
             rgba(26, 4, 10, 0.03) 12.8%,
             rgba(8, 8, 9, 0) 15%
         );
-    background-position: center top;
+    background-position: center center, center center, center top, center top;
+    background-size: 300px 300px, 440px 440px, 100% 100%, 100% 100%;
     background-repeat: no-repeat;
+    background-attachment: fixed;
     color: white;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
 
-body::before {
+body::before,
+body::after {
     content: "";
     position: fixed;
-    top: 50%;
-    left: 50%;
-    width: 380px;
-    height: 380px;
-    margin-top: -190px;
-    margin-left: -190px;
+    bottom: 0;
+    width: 225px;
+    height: 480px;
     z-index: 0;
     pointer-events: none;
-    background:
-        url("GoldHEN.svg") center no-repeat,
-        radial-gradient(circle closest-side,
-            rgba(108, 23, 42, 1.000) 0%,
-            rgba(108, 23, 42, 0.968) 10%,
-            rgba(108, 23, 42, 0.876) 20%,
-            rgba(108, 23, 42, 0.739) 30%,
-            rgba(108, 23, 42, 0.578) 40%,
-            rgba(108, 23, 42, 0.414) 50%,
-            rgba(108, 23, 42, 0.265) 60%,
-            rgba(108, 23, 42, 0.146) 70%,
-            rgba(108, 23, 42, 0.062) 80%,
-            rgba(108, 23, 42, 0.015) 90%,
-            rgba(108, 23, 42, 0.000) 100%);
+    background: url("anubis.png") left bottom / contain no-repeat;
+}
+
+body::before {
+    left: 24px;
+}
+
+body::after {
+    right: 24px;
+    transform: scaleX(-1);
 }
 
 h1 {
@@ -167,8 +176,23 @@ a {
     background-color: #daa520;
 }
 
-@media (orientation: portrait) {
+@media (max-width: 760px) {
     body {
-        background-size: 100% 100%, 100% 780px;
+        background-size: 230px 230px, 340px 340px, 100% 100%, 100% 780px;
+    }
+
+    body::before,
+    body::after {
+        width: 115px;
+        height: 245px;
+        opacity: 0.85;
+    }
+
+    body::before {
+        left: 0;
+    }
+
+    body::after {
+        right: 0;
     }
 }
