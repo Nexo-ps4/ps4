@@ -1,0 +1,516 @@
+/* ==========================================================
+   Royal Pharaonic Theme for Darkoona PS4 Exploit Host
+   Obsidian Dark + Crimson Royal Aura + GoldHEN & Twin Anubis
+   ========================================================== */
+
+html {
+    background-color: #080809 !important;
+    color: #ffffff;
+}
+
+body {
+    position: relative;
+    background-color: #080809 !important;
+    background-image:
+        radial-gradient(circle closest-side,
+            rgba(108, 23, 42, 0.96) 0%,
+            rgba(108, 23, 42, 0.86) 15%,
+            rgba(108, 23, 42, 0.62) 32%,
+            rgba(108, 23, 42, 0.34) 52%,
+            rgba(108, 23, 42, 0.12) 74%,
+            rgba(108, 23, 42, 0.00) 100%),
+        linear-gradient(
+            90deg,
+            #080809 0%,
+            rgba(8, 8, 9, 0.85) 8%,
+            rgba(8, 8, 9, 0) 22%,
+            rgba(8, 8, 9, 0) 78%,
+            rgba(8, 8, 9, 0.85) 92%,
+            #080809 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(155, 20, 45, 0.48) 0%,
+            rgba(130, 16, 37, 0.34) 3.4%,
+            rgba(95, 12, 28, 0.20) 6.8%,
+            rgba(58, 8, 17, 0.09) 10.1%,
+            rgba(26, 4, 10, 0.03) 12.8%,
+            rgba(8, 8, 9, 0) 15%
+        ) !important;
+    background-position: center center, center top, center top !important;
+    background-size: 520px 520px, 100% 100%, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+    color: #f8f1df !important;
+}
+
+/* Twin Mirrored Anubis Guardians flanking the viewport */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    width: 225px;
+    height: 480px;
+    z-index: 0;
+    pointer-events: none;
+    background: url("../../assets/pharaoh/anubis.png") left bottom / contain no-repeat;
+}
+
+body::before {
+    left: 24px;
+}
+
+body::after {
+    right: 24px;
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+}
+
+/* Keep main app content layered cleanly above Anubis guardians */
+.mainContainer {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+#initial-screen,
+#exploit-main-screen,
+.bg-gray-900 {
+    background-color: transparent !important;
+}
+
+#initial-screen {
+    padding-bottom: 3.2rem !important;
+}
+
+#initial-screen.compact {
+    background-color: rgba(16, 11, 13, 0.90) !important;
+    border: 1px solid rgba(212, 165, 68, 0.45) !important;
+    border-radius: 10px !important;
+    padding-bottom: 8px !important;
+}
+
+/* Hero Center Medallion — Epic Pharaonic GoldHEN Emblem */
+#pslogo {
+    background: transparent !important;
+    border: none !important;
+    outline: none !important;
+}
+
+#ps-logo-container {
+    width: 245px;
+    height: 245px;
+    padding: 0 !important;
+    border-radius: 50% !important;
+    background-color: rgba(18, 10, 12, 0.55) !important;
+    background-image:
+        url("../../assets/pharaoh/GoldHEN.svg"),
+        radial-gradient(circle, rgba(165, 28, 52, 0.55) 0%, rgba(108, 23, 42, 0.25) 55%, rgba(8, 8, 9, 0) 78%) !important;
+    background-position: center center, center center !important;
+    background-size: 92% 92%, 100% 100% !important;
+    background-repeat: no-repeat !important;
+    border: 2px solid rgba(230, 184, 86, 0.58) !important;
+    box-shadow:
+        0 0 38px rgba(155, 20, 45, 0.65),
+        0 0 18px rgba(230, 184, 86, 0.28),
+        inset 0 0 24px rgba(130, 16, 37, 0.45) !important;
+    -webkit-transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+#ps-logo-container:hover {
+    border-color: #f4c862 !important;
+    box-shadow:
+        0 0 50px rgba(181, 43, 67, 0.85),
+        0 0 26px rgba(244, 200, 98, 0.48),
+        inset 0 0 28px rgba(181, 43, 67, 0.55) !important;
+    -webkit-transform: scale(1.04);
+    transform: scale(1.04);
+}
+
+#ps-logo {
+    opacity: 0 !important;
+    fill: #f4c862 !important;
+}
+
+/* Hero Titles & Status */
+#click-to-start-text {
+    font-family: "PharaohGold", Georgia, serif;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #f4c862 !important;
+    text-shadow: 0 2px 10px rgba(130, 16, 37, 0.9);
+}
+
+#PS4FW {
+    color: #f8e3b4 !important;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+#exploitChainLabel {
+    color: rgba(230, 184, 86, 0.85) !important;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
+}
+
+/* Panels, Cards & Modals — Obsidian Crimson Glass with Royal Gold Trim */
+.bg-gray-800,
+#choosejb-initial,
+#exploit-status-panel,
+#payloadsSection,
+#about-popup,
+#settings-popup,
+#theme-popup,
+#choose-fanThreshold {
+    background-color: rgba(16, 11, 13, 0.88) !important;
+    border: 1px solid rgba(212, 165, 68, 0.38) !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(244, 200, 98, 0.12) !important;
+}
+
+#default-tab-content,
+.tabs.bg-gray-800 {
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#choosejb-initial h3,
+#exploit-status-panel h2,
+#payloads-section-title,
+#about-popup h2,
+#settings-popup h2,
+#theme-popup h2,
+#choose-fanThreshold h2 {
+    color: #f4c862 !important;
+    text-shadow: 0 1px 6px rgba(130, 16, 37, 0.7);
+}
+
+#about-popup h3,
+#settings-popup h3,
+#theme-popup h3,
+#choose-fanThreshold h3 {
+    color: #e6b856 !important;
+}
+
+#chooseTheme {
+    flex-direction: column !important;
+}
+
+#chooseTheme #layouts {
+    margin-bottom: 14px;
+}
+
+html[dir="rtl"] #payloadsGrid .payloadContainer {
+    direction: ltr;
+    text-align: left;
+}
+
+/* Header Action Buttons */
+header button,
+#header2 button {
+    background-color: rgba(24, 14, 17, 0.90) !important;
+    border: 1px solid rgba(212, 165, 68, 0.42) !important;
+    color: #f4d27e !important;
+}
+
+header button:hover,
+#header2 button:hover {
+    background-color: rgba(130, 16, 37, 0.85) !important;
+    border-color: #f4c862 !important;
+    color: #ffffff !important;
+}
+
+/* Scroll Down Chevron */
+#scrollDown {
+    bottom: 14px !important;
+}
+
+#scrollDown svg {
+    color: #e6b856 !important;
+    -webkit-filter: drop-shadow(0 0 8px rgba(181, 43, 67, 0.85));
+    filter: drop-shadow(0 0 8px rgba(181, 43, 67, 0.85));
+}
+
+/* Debug Console with subtle GoldHEN emblem watermark */
+#DebugConsole {
+    background-color: rgba(8, 6, 7, 0.82) !important;
+    border: 1px solid rgba(212, 165, 68, 0.30) !important;
+    background-image:
+        linear-gradient(rgba(8, 6, 7, 0.82), rgba(8, 6, 7, 0.82)),
+        url("../../assets/pharaoh/GoldHEN.svg") !important;
+    background-repeat: no-repeat !important;
+    background-position: center center !important;
+    background-size: 100% 100%, 190px 190px !important;
+    color: #f5ead4 !important;
+}
+
+/* Secondary Surfaces, Payload Cards & Inputs */
+.bg-gray-700,
+.bg-gray-700\/60,
+.bg-white\/5,
+.bg-white\/10,
+input[type="text"],
+input[type="file"],
+select option {
+    background-color: rgba(30, 18, 22, 0.86) !important;
+    border: 1px solid rgba(212, 165, 68, 0.24) !important;
+    color: #f8f1df !important;
+}
+
+.hover\:bg-gray-700:hover,
+.hover\:bg-white\/10:hover,
+.payloadContainer:hover {
+    background-color: rgba(115, 22, 40, 0.58) !important;
+    border-color: rgba(230, 184, 86, 0.65) !important;
+}
+
+/* Primary Buttons — Royal Crimson & Gold */
+.bg-blue-600,
+#exploitRun,
+#close-about,
+#close-settings,
+#close-theme,
+#close-fanChoose,
+#scanPayLoader {
+    background: linear-gradient(180deg, #a81c36 0%, #7d1327 100%) !important;
+    border: 1px solid rgba(230, 184, 86, 0.68) !important;
+    color: #fff6dc !important;
+    box-shadow: 0 3px 12px rgba(130, 16, 37, 0.55) !important;
+}
+
+.bg-blue-600:hover,
+.hover\:bg-blue-700:hover,
+#exploitRun:hover,
+#close-about:hover,
+#close-settings:hover,
+#close-theme:hover,
+#close-fanChoose:hover,
+#scanPayLoader:hover,
+#choose-fanThreshold button:hover {
+    background: linear-gradient(180deg, #c72443 0%, #961830 100%) !important;
+    border-color: #f4c862 !important;
+    color: #ffffff !important;
+}
+
+.bg-red-600 {
+    background-color: #b52b43 !important;
+    border: 1px solid rgba(244, 200, 98, 0.5) !important;
+}
+
+.bg-red-700,
+.hover\:bg-red-700:hover {
+    background-color: #8c172b !important;
+}
+
+.bg-yellow-600 {
+    background-color: #b8860b !important;
+}
+
+.bg-yellow-700,
+.hover\:bg-yellow-700:hover {
+    background-color: #8f6606 !important;
+}
+
+.bg-black\/50 {
+    background-color: rgba(5, 3, 4, 0.72) !important;
+}
+
+/* Radio Buttons, Checkboxes, Focus Rings & Selected Firmware */
+input[type="radio"] {
+    border: 2px solid rgba(212, 165, 68, 0.7) !important;
+    background: #140d0f !important;
+}
+
+input[type="radio"]:checked {
+    border: 2px solid #f4c862 !important;
+    background: #b52b43 !important;
+    box-shadow: 0 0 8px rgba(244, 200, 98, 0.75) !important;
+}
+
+.accent-blue-500,
+input[type="checkbox"] {
+    accent-color: #c72443 !important;
+}
+
+.fwSelected {
+    border-radius: 5px;
+    background: linear-gradient(180deg, #b52b43 0%, #7d1327 100%) !important;
+    border: 1px solid #e6b856 !important;
+    color: #fff6dc !important;
+}
+
+.border-blue-500,
+.focus-within\:border-blue-500:focus-within {
+    border-color: #e6b856 !important;
+}
+
+.focus\:ring-2:focus,
+.focus\:ring-blue-400:focus {
+    box-shadow: 0 0 0 2px rgba(230, 184, 86, 0.7) !important;
+}
+
+#autoJbTimer {
+    border-color: rgba(230, 184, 86, 0.65) !important;
+}
+
+/* Text Colors */
+.text-white {
+    color: #ffffff;
+}
+
+.text-white\/90 {
+    color: rgba(255, 248, 232, 0.94);
+}
+
+.text-white\/80 {
+    color: rgba(248, 236, 210, 0.85);
+}
+
+.text-white\/70 {
+    color: rgba(238, 222, 190, 0.72);
+}
+
+.text-blue-500 {
+    color: #f4c862 !important;
+}
+
+.text-yellow-200 {
+    color: #fde68a;
+}
+
+.text-yellow-200\/80 {
+    color: rgba(253, 230, 138, 0.85);
+}
+
+/* Borders */
+.border {
+    border-width: 1px;
+    border-style: solid;
+    border-color: currentColor;
+}
+
+.border-2 {
+    border-width: 2px;
+    border-style: solid;
+    border-color: currentColor;
+}
+
+.border-b {
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
+}
+
+.border-white\/20,
+.border-gray-200,
+.border-gray-700 {
+    border-color: rgba(212, 165, 68, 0.30) !important;
+}
+
+.border-transparent {
+    border-color: transparent;
+}
+
+/* Tabs */
+.tabs ul {
+    border-color: rgba(212, 165, 68, 0.35) !important;
+}
+
+.tabs button {
+    border-color: transparent;
+    color: rgba(248, 236, 210, 0.75) !important;
+}
+
+.tabs button[aria-selected="true"] {
+    border-color: #f4c862 !important;
+    color: #f4c862 !important;
+    border-bottom: 2px solid #f4c862 !important;
+}
+
+.tabs button:not([aria-selected="true"]):hover {
+    color: #fff6dc !important;
+    border-color: rgba(212, 165, 68, 0.55) !important;
+}
+
+/* Payload Category Badges — Harmonized Royal Palette */
+.category-tools {
+    background-color: rgba(212, 165, 68, 0.22) !important;
+    color: #f4c862 !important;
+    border: 1px solid rgba(212, 165, 68, 0.35) !important;
+}
+
+.category-homebrew {
+    background-color: rgba(45, 160, 130, 0.22) !important;
+    color: #6ee7b7 !important;
+    border: 1px solid rgba(110, 231, 183, 0.28) !important;
+}
+
+.category-linux {
+    background-color: rgba(139, 92, 246, 0.22) !important;
+    color: #c4b5fd !important;
+    border: 1px solid rgba(196, 181, 253, 0.28) !important;
+}
+
+.category-advanced {
+    background-color: rgba(181, 43, 67, 0.32) !important;
+    color: #fda4af !important;
+    border: 1px solid rgba(253, 164, 175, 0.30) !important;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #e6b856 0%, #b52b43 100%);
+    border-radius: 10px;
+}
+
+/* Cache Page Progress Bar & Title */
+.cache-title {
+    font-family: "PharaohGold", Georgia, serif;
+    letter-spacing: 3px;
+    color: #f4c862 !important;
+    text-shadow: 0 2px 10px rgba(130, 16, 37, 0.9);
+}
+
+.cache-subtitle {
+    color: rgba(248, 236, 210, 0.78) !important;
+}
+
+.progress-bar-wrap {
+    background: rgba(212, 165, 68, 0.16) !important;
+    border: 1px solid rgba(212, 165, 68, 0.42);
+}
+
+.progress-bar-fill {
+    background: linear-gradient(90deg, #b52b43 0%, #e6b856 60%, #fff2b2 100%) !important;
+}
+
+/* Responsive Mobile Tweaks (matches user's original Anubis breakpoints) */
+@media (max-width: 760px) {
+    body {
+        background-size: 360px 360px, 100% 100%, 100% 780px !important;
+    }
+
+    body::before,
+    body::after {
+        width: 115px;
+        height: 245px;
+        opacity: 0.85;
+    }
+
+    body::before {
+        left: 0;
+    }
+
+    body::after {
+        right: 0;
+    }
+
+    #ps-logo-container {
+        width: 185px;
+        height: 185px;
+    }
+}

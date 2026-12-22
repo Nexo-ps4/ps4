@@ -1,0 +1,120 @@
+/* Royal Pharaonic Credit Plaque (shared across all layouts & themes) */
+@font-face {
+    font-family: "PharaohGold";
+    src: url("../assets/pharaoh/pharaoh.ttf") format("truetype");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+.pharaoh-credit {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: -webkit-fit-content;
+    width: fit-content;
+    margin: 18px auto 12px;
+    padding: 8px 28px 7px;
+    background: linear-gradient(90deg, rgba(8, 8, 9, 0) 0%, rgba(16, 12, 10, 0.78) 18%, rgba(16, 12, 10, 0.78) 82%, rgba(8, 8, 9, 0) 100%);
+    border-top: 1px solid rgba(212, 165, 68, 0.58);
+    border-bottom: 1px solid rgba(212, 165, 68, 0.58);
+}
+
+.pharaoh-credit::before,
+.pharaoh-credit::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 7px;
+    height: 7px;
+    margin-top: -4px;
+    background: #b52b43;
+    border: 1px solid #e6b856;
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+    box-shadow: 0 0 8px rgba(181, 43, 67, 0.9);
+}
+
+.pharaoh-credit::before {
+    left: 6px;
+}
+
+.pharaoh-credit::after {
+    right: 6px;
+}
+
+.pharaoh-credit-label {
+    font-family: "PharaohGold", Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #c8a052;
+    margin-bottom: 2px;
+}
+
+.pharaoh-credit-row {
+    display: -webkit-inline-flex;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.pharaoh-ankh {
+    width: 13px;
+    height: 20px;
+    margin: 0 !important;
+    fill: #e6b856;
+    -webkit-filter: drop-shadow(0 0 5px rgba(181, 43, 67, 0.8));
+    filter: drop-shadow(0 0 5px rgba(181, 43, 67, 0.8));
+}
+
+.pharaoh-credit-name {
+    font-family: "PharaohGold", Georgia, serif;
+    font-size: 22px;
+    letter-spacing: 4px;
+    color: #f4c862;
+    background: -webkit-linear-gradient(top, #fff2b2 0%, #f0be52 52%, #b57d22 100%);
+    background: linear-gradient(180deg, #fff2b2 0%, #f0be52 52%, #b57d22 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    -webkit-filter: drop-shadow(0 2px 6px rgba(130, 16, 37, 0.85));
+    filter: drop-shadow(0 2px 6px rgba(130, 16, 37, 0.85));
+}
+
+/* Compact Layout adaptation so the plaque fits sleekly inside the top dashboard bar */
+#initial-screen.compact .pharaoh-credit {
+    margin: 0 8px;
+    padding: 4px 18px;
+}
+
+#initial-screen.compact .pharaoh-credit-label {
+    display: none;
+}
+
+#initial-screen.compact .pharaoh-credit-name {
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+
+#initial-screen.compact .pharaoh-ankh {
+    width: 10px;
+    height: 16px;
+}
+
+@media (max-width: 760px) {
+    .pharaoh-credit {
+        padding: 7px 20px 6px;
+        margin: 12px auto 8px;
+    }
+
+    .pharaoh-credit-name {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+
+    #initial-screen.compact .pharaoh-credit {
+        display: none;
+    }
+}
