@@ -9,7 +9,7 @@ var commonMax = 14.04;                 // max supported paylaods
 
 var user = {
   currentLanguage: storage.getString('language', 'en'),
-  currentJbFlavor: storage.getString('jailbreakFlavor', DEFAULT_HEN),
+  currentJbFlavor: 'GoldHEN',
   platform: "PS4",                                                          // PS4/PC/Mobile etc..
   lastTab: storage.getString('lastTab', 'tools'),
   advancedPayloads: storage.getBoolean('advancedPayloads', false),          // true/false

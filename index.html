@@ -139,7 +139,7 @@
                         <span class="text-lg font-semibold text-white/90 select-none">GoldHEN</span>
                     </label>
                     <label id="PS4HEN-label-initial"
-                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        class="hidden flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
                         <input type="radio" name="hen" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)"
                             class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
                         <span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
@@ -170,6 +170,10 @@
                     <polyline points="112 184 256 328 400 184"></polyline>
                 </svg>
             </button>
+
+            <footer id="xemo-footer" class="absolute bottom-2 text-center w-full px-4">
+                Darkoona · Based on <a href="https://github.com/ArabPixel/WebKitty" target="_blank" rel="noopener">WebKitty by ArabPixel</a> (AGPL-3.0)
+            </footer>
         </section>
 
         <!-- Exploit section -->
@@ -200,7 +204,7 @@
                             <span class="text-base font-semibold text-white/90 select-none">GoldHEN</span>
                         </label>
                         <label id="PS4HEN-label-exploit"
-                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
+                            class="hidden flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
                             <input type="radio" name="hen2" value="PS4HEN" class="accent-blue-500 w-4 h-4 ml-2"
                                 onchange="saveJbFlavor(this.name, this.value)">
                             <span class="text-base font-semibold text-white/90 select-none">PS4HEN</span>
@@ -746,6 +750,10 @@
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="pharaoh" onchange="setTheme(this.value);">
                         <p id="pharaohColor">Pharaoh (Royal)</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="xemo" onchange="setTheme(this.value);">
+                        <p id="xemoColor">XeMo</p>
                     </label>
                     <label class="flex items-center text-white/80">
                         <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">

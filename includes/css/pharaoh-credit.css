@@ -103,6 +103,28 @@
     height: 16px;
 }
 
+#xemo-footer {
+    position: absolute;
+    bottom: 6px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    z-index: 2;
+    color: #9a9a9a;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    text-transform: none;
+}
+
+#xemo-footer a {
+    color: #e8261f;
+    text-decoration: none;
+}
+
+#initial-screen.compact #xemo-footer {
+    display: none !important;
+}
+
 @media (max-width: 760px) {
     .pharaoh-credit {
         padding: 7px 20px 6px;

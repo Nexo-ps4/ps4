@@ -1,0 +1,146 @@
+/* XeMoNet theme -- XeMo site palette.
+   bg #000, panels #101010, lines/borders #242424, text #f4f4f4,
+   muted #9a9a9a, accent/primary red #e8261f, hover/darker #b3140f. */
+
+body {
+    background: #000 !important;
+    font-family: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+    color: #f4f4f4;
+}
+
+/* Uppercase, letter-spaced headings + buttons like the XeMo site */
+h1, h2, h3, h4,
+.cache-title,
+#exploitRunLabel,
+button,
+.tabs button {
+    font-family: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+#initial-screen.compact {
+    background-color: #101010 !important;
+}
+
+#ps-logo {
+    fill: #e8261f !important;
+}
+
+input[type="radio"]:checked {
+    border: none;
+    background: #e8261f;
+}
+
+.fwSelected {
+    border-radius: 5px;
+    background-color: #e8261f;
+    color: #fff;
+}
+
+::-webkit-scrollbar-track {
+    background-color: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #e8261f;
+    border-radius: 10px;
+}
+
+/* Payloads categories colors */
+.category-tools {
+    background-color: rgba(232, 38, 31, 0.18);
+    color: #ff6b66;
+    border: none !important;
+}
+
+.category-advanced {
+    background-color: rgba(232, 38, 31, 0.18);
+    color: #ff9a96;
+}
+
+.category-linux {
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #f4f4f4;
+    border: none !important;
+}
+
+.category-homebrew {
+    background-color: rgba(255, 255, 255, 0.06);
+    color: #9a9a9a;
+    border: none !important;
+}
+
+/* Background Colors */
+.bg-gray-900 { background-color: #000; }
+.bg-gray-800 { background-color: #101010; }
+.bg-gray-700 { background-color: #1a1a1a; }
+.bg-gray-700\/60 { background-color: rgba(26, 26, 26, 0.6); }
+.bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+.bg-white\/5 { background-color: rgba(255, 255, 255, 0.05); }
+.bg-white\/10 { background-color: rgba(255, 255, 255, 0.1); }
+.bg-yellow-600 { background-color: rgb(202, 139, 4); }
+.bg-yellow-700 { background-color: rgb(161, 98, 7); }
+.bg-blue-600 { background-color: #e8261f; }
+.bg-red-600 { background-color: #b3140f; }
+.bg-red-700 { background-color: #8a0f0b; }
+.bg-gray-50 { background-color: #101010; }
+
+/* Text Colors */
+.text-white { color: #f4f4f4; }
+.text-white\/70 { color: #9a9a9a; }
+.text-white\/80 { color: rgba(244, 244, 244, 0.8); }
+.text-white\/90 { color: rgba(244, 244, 244, 0.9); }
+.text-yellow-200 { color: #fde68a; }
+.text-yellow-200\/80 { color: rgba(253, 230, 138, 0.8); }
+.text-gray-600 { color: #9a9a9a; }
+.text-blue-500 { color: #e8261f; }
+
+/* Borders */
+.border { border-width: 1px; border-style: solid; border-color: currentColor; }
+.border-2 { border-width: 2px; border-style: solid; border-color: currentColor; }
+.border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+.border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+.border-blue-500 { border-color: #e8261f; }
+.border-yellow-500\/50 { border-color: rgba(234, 179, 8, 0.5); }
+.border-transparent { border-color: transparent; }
+.border-gray-200 { border-color: #242424; }
+.border-gray-700 { border-color: #242424; }
+
+/* Hover States */
+.hover\:bg-gray-700:hover { background-color: #1a1a1a; }
+.hover\:text-white:hover { color: #ffffff; }
+.hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1); }
+.hover\:bg-blue-700:hover { background-color: #b3140f; }
+.hover\:text-gray-600:hover { color: #f4f4f4; }
+.hover\:border-gray-300:hover { border-color: #242424; }
+.hover\:bg-blue-500\/40:hover { background-color: rgba(232, 38, 31, 0.4); }
+
+/* Focus States */
+.focus-within\:border-blue-500:focus-within { border-color: #e8261f; }
+.focus\:ring-2:focus { box-shadow: 0 0 0 2px #e8261f; }
+.focus\:ring-blue-400:focus { box-shadow: 0 0 0 2px #e8261f; }
+
+/* Accent Color for Radio/Checkbox */
+.accent-blue-500 { accent-color: #e8261f; }
+
+.tabs ul { border-color: #242424; }
+.tabs button { border-color: transparent; color: rgba(244, 244, 244, 0.8); }
+.tabs button[aria-selected="true"] {
+    border-color: #e8261f;
+    color: #e8261f;
+    border-bottom: 1px solid #e8261f;
+}
+.tabs button:not([aria-selected="true"]):hover { color: #f4f4f4; border-color: #242424; }
+
+#xemo-footer {
+    color: #9a9a9a;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    text-transform: none;
+}
+
+#xemo-footer a {
+    color: #e8261f;
+    text-decoration: none;
+}

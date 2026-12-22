@@ -1,11 +1,13 @@
-/* ==========================================================
-   Royal Pharaonic Theme for Darkoona PS4 Exploit Host
-   Obsidian Dark + Crimson Royal Aura + GoldHEN & Twin Anubis
-   ========================================================== */
+/* =====================================================================
+   Darkoona Royal Pharaonic + XeMoNet Theme (Default)
+   Exact XeMoNet UI palette, typography & controls (#101010, #242424,
+   #f4f4f4, #9a9a9a, accent #e8261f, hover #b3140f) paired with
+   Darkoona's Pharaonic background, twin Anubis guardians, and GoldHEN logo.
+   ===================================================================== */
 
 html {
     background-color: #080809 !important;
-    color: #ffffff;
+    color: #f4f4f4;
 }
 
 body {
@@ -41,7 +43,19 @@ body {
     background-size: 520px 520px, 100% 100%, 100% 100% !important;
     background-repeat: no-repeat !important;
     background-attachment: fixed !important;
-    color: #f8f1df !important;
+    font-family: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+    color: #f4f4f4 !important;
+}
+
+/* Uppercase, letter-spaced headings & buttons matching XeMoNet */
+h1, h2, h3, h4,
+.cache-title,
+#exploitRunLabel,
+button,
+.tabs button {
+    font-family: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", "Helvetica Neue", Arial, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
 }
 
 /* Twin Mirrored Anubis Guardians flanking the viewport */
@@ -81,17 +95,17 @@ body::after {
 }
 
 #initial-screen {
-    padding-bottom: 3.2rem !important;
+    padding-bottom: 3.4rem !important;
 }
 
 #initial-screen.compact {
-    background-color: rgba(16, 11, 13, 0.90) !important;
-    border: 1px solid rgba(212, 165, 68, 0.45) !important;
+    background-color: rgba(16, 16, 16, 0.92) !important;
+    border: 1px solid #242424 !important;
     border-radius: 10px !important;
     padding-bottom: 8px !important;
 }
 
-/* Hero Center Medallion — Epic Pharaonic GoldHEN Emblem */
+/* Hero Center Medallion — User's Epic Pharaonic GoldHEN Logo */
 #pslogo {
     background: transparent !important;
     border: none !important;
@@ -103,58 +117,38 @@ body::after {
     height: 245px;
     padding: 0 !important;
     border-radius: 50% !important;
-    background-color: rgba(18, 10, 12, 0.55) !important;
+    background-color: rgba(16, 10, 11, 0.55) !important;
     background-image:
         url("../../assets/pharaoh/GoldHEN.svg"),
-        radial-gradient(circle, rgba(165, 28, 52, 0.55) 0%, rgba(108, 23, 42, 0.25) 55%, rgba(8, 8, 9, 0) 78%) !important;
+        radial-gradient(circle, rgba(232, 38, 31, 0.38) 0%, rgba(108, 23, 42, 0.22) 55%, rgba(8, 8, 9, 0) 78%) !important;
     background-position: center center, center center !important;
     background-size: 92% 92%, 100% 100% !important;
     background-repeat: no-repeat !important;
-    border: 2px solid rgba(230, 184, 86, 0.58) !important;
+    border: 2px solid rgba(232, 38, 31, 0.65) !important;
     box-shadow:
-        0 0 38px rgba(155, 20, 45, 0.65),
-        0 0 18px rgba(230, 184, 86, 0.28),
-        inset 0 0 24px rgba(130, 16, 37, 0.45) !important;
+        0 0 38px rgba(232, 38, 31, 0.45),
+        0 0 18px rgba(230, 184, 86, 0.22),
+        inset 0 0 22px rgba(179, 20, 15, 0.35) !important;
     -webkit-transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
     transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 #ps-logo-container:hover {
-    border-color: #f4c862 !important;
+    border-color: #e8261f !important;
     box-shadow:
-        0 0 50px rgba(181, 43, 67, 0.85),
-        0 0 26px rgba(244, 200, 98, 0.48),
-        inset 0 0 28px rgba(181, 43, 67, 0.55) !important;
+        0 0 50px rgba(232, 38, 31, 0.75),
+        0 0 22px rgba(244, 200, 98, 0.35),
+        inset 0 0 26px rgba(232, 38, 31, 0.45) !important;
     -webkit-transform: scale(1.04);
     transform: scale(1.04);
 }
 
 #ps-logo {
     opacity: 0 !important;
-    fill: #f4c862 !important;
+    fill: #e8261f !important;
 }
 
-/* Hero Titles & Status */
-#click-to-start-text {
-    font-family: "PharaohGold", Georgia, serif;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-    color: #f4c862 !important;
-    text-shadow: 0 2px 10px rgba(130, 16, 37, 0.9);
-}
-
-#PS4FW {
-    color: #f8e3b4 !important;
-    font-weight: 600;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-}
-
-#exploitChainLabel {
-    color: rgba(230, 184, 86, 0.85) !important;
-    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.9);
-}
-
-/* Panels, Cards & Modals — Obsidian Crimson Glass with Royal Gold Trim */
+/* Panels, Cards & Modals — Exact XeMoNet Dark Palette (#101010 / #242424) */
 .bg-gray-800,
 #choosejb-initial,
 #exploit-status-panel,
@@ -163,34 +157,14 @@ body::after {
 #settings-popup,
 #theme-popup,
 #choose-fanThreshold {
-    background-color: rgba(16, 11, 13, 0.88) !important;
-    border: 1px solid rgba(212, 165, 68, 0.38) !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(244, 200, 98, 0.12) !important;
+    background-color: rgba(16, 16, 16, 0.90) !important;
+    border: 1px solid #242424 !important;
 }
 
 #default-tab-content,
 .tabs.bg-gray-800 {
     background-color: transparent !important;
     border: none !important;
-    box-shadow: none !important;
-}
-
-#choosejb-initial h3,
-#exploit-status-panel h2,
-#payloads-section-title,
-#about-popup h2,
-#settings-popup h2,
-#theme-popup h2,
-#choose-fanThreshold h2 {
-    color: #f4c862 !important;
-    text-shadow: 0 1px 6px rgba(130, 16, 37, 0.7);
-}
-
-#about-popup h3,
-#settings-popup h3,
-#theme-popup h3,
-#choose-fanThreshold h3 {
-    color: #e6b856 !important;
 }
 
 #chooseTheme {
@@ -209,63 +183,59 @@ html[dir="rtl"] #payloadsGrid .payloadContainer {
 /* Header Action Buttons */
 header button,
 #header2 button {
-    background-color: rgba(24, 14, 17, 0.90) !important;
-    border: 1px solid rgba(212, 165, 68, 0.42) !important;
-    color: #f4d27e !important;
+    background-color: rgba(16, 16, 16, 0.90) !important;
+    border: 1px solid #242424 !important;
+    color: rgba(244, 244, 244, 0.85) !important;
 }
 
 header button:hover,
 #header2 button:hover {
-    background-color: rgba(130, 16, 37, 0.85) !important;
-    border-color: #f4c862 !important;
+    background-color: #1a1a1a !important;
+    border-color: #e8261f !important;
     color: #ffffff !important;
 }
 
 /* Scroll Down Chevron */
 #scrollDown {
-    bottom: 14px !important;
+    bottom: 30px !important;
 }
 
 #scrollDown svg {
-    color: #e6b856 !important;
-    -webkit-filter: drop-shadow(0 0 8px rgba(181, 43, 67, 0.85));
-    filter: drop-shadow(0 0 8px rgba(181, 43, 67, 0.85));
+    color: #e8261f !important;
 }
 
-/* Debug Console with subtle GoldHEN emblem watermark */
+/* Debug Console with subtle Pharaonic GoldHEN watermark */
 #DebugConsole {
-    background-color: rgba(8, 6, 7, 0.82) !important;
-    border: 1px solid rgba(212, 165, 68, 0.30) !important;
+    background-color: rgba(0, 0, 0, 0.72) !important;
+    border: 1px solid #242424 !important;
     background-image:
-        linear-gradient(rgba(8, 6, 7, 0.82), rgba(8, 6, 7, 0.82)),
+        linear-gradient(rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.82)),
         url("../../assets/pharaoh/GoldHEN.svg") !important;
     background-repeat: no-repeat !important;
     background-position: center center !important;
     background-size: 100% 100%, 190px 190px !important;
-    color: #f5ead4 !important;
+    color: #f4f4f4 !important;
 }
 
-/* Secondary Surfaces, Payload Cards & Inputs */
-.bg-gray-700,
-.bg-gray-700\/60,
-.bg-white\/5,
-.bg-white\/10,
+/* Secondary Surfaces & Inputs — Exact XeMoNet #1a1a1a */
+.bg-gray-700 { background-color: #1a1a1a !important; }
+.bg-gray-700\/60 { background-color: rgba(26, 26, 26, 0.75) !important; }
+.bg-black\/50 { background-color: rgba(0, 0, 0, 0.55) !important; }
+.bg-white\/5 { background-color: rgba(255, 255, 255, 0.05) !important; }
+.bg-white\/10 { background-color: rgba(255, 255, 255, 0.1) !important; }
+.bg-gray-50 { background-color: #101010 !important; }
+.bg-yellow-600 { background-color: rgb(202, 139, 4) !important; }
+.bg-yellow-700 { background-color: rgb(161, 98, 7) !important; }
+
 input[type="text"],
 input[type="file"],
 select option {
-    background-color: rgba(30, 18, 22, 0.86) !important;
-    border: 1px solid rgba(212, 165, 68, 0.24) !important;
-    color: #f8f1df !important;
+    background-color: #1a1a1a !important;
+    border: 1px solid #242424 !important;
+    color: #f4f4f4 !important;
 }
 
-.hover\:bg-gray-700:hover,
-.hover\:bg-white\/10:hover,
-.payloadContainer:hover {
-    background-color: rgba(115, 22, 40, 0.58) !important;
-    border-color: rgba(230, 184, 86, 0.65) !important;
-}
-
-/* Primary Buttons — Royal Crimson & Gold */
+/* Primary Red Buttons — Exact XeMoNet #e8261f / #b3140f */
 .bg-blue-600,
 #exploitRun,
 #close-about,
@@ -273,10 +243,9 @@ select option {
 #close-theme,
 #close-fanChoose,
 #scanPayLoader {
-    background: linear-gradient(180deg, #a81c36 0%, #7d1327 100%) !important;
-    border: 1px solid rgba(230, 184, 86, 0.68) !important;
-    color: #fff6dc !important;
-    box-shadow: 0 3px 12px rgba(130, 16, 37, 0.55) !important;
+    background-color: #e8261f !important;
+    color: #ffffff !important;
+    border: none !important;
 }
 
 .bg-blue-600:hover,
@@ -288,207 +257,131 @@ select option {
 #close-fanChoose:hover,
 #scanPayLoader:hover,
 #choose-fanThreshold button:hover {
-    background: linear-gradient(180deg, #c72443 0%, #961830 100%) !important;
-    border-color: #f4c862 !important;
+    background-color: #b3140f !important;
     color: #ffffff !important;
 }
 
-.bg-red-600 {
-    background-color: #b52b43 !important;
-    border: 1px solid rgba(244, 200, 98, 0.5) !important;
-}
-
+.bg-red-600 { background-color: #b3140f !important; }
 .bg-red-700,
-.hover\:bg-red-700:hover {
-    background-color: #8c172b !important;
-}
+.hover\:bg-red-700:hover { background-color: #8a0f0b !important; }
 
-.bg-yellow-600 {
-    background-color: #b8860b !important;
-}
-
-.bg-yellow-700,
-.hover\:bg-yellow-700:hover {
-    background-color: #8f6606 !important;
-}
-
-.bg-black\/50 {
-    background-color: rgba(5, 3, 4, 0.72) !important;
-}
-
-/* Radio Buttons, Checkboxes, Focus Rings & Selected Firmware */
-input[type="radio"] {
-    border: 2px solid rgba(212, 165, 68, 0.7) !important;
-    background: #140d0f !important;
-}
-
+/* Radios, Checkboxes & Selected Firmware */
 input[type="radio"]:checked {
-    border: 2px solid #f4c862 !important;
-    background: #b52b43 !important;
-    box-shadow: 0 0 8px rgba(244, 200, 98, 0.75) !important;
+    border: none !important;
+    background: #e8261f !important;
 }
 
 .accent-blue-500,
 input[type="checkbox"] {
-    accent-color: #c72443 !important;
+    accent-color: #e8261f !important;
 }
 
 .fwSelected {
     border-radius: 5px;
-    background: linear-gradient(180deg, #b52b43 0%, #7d1327 100%) !important;
-    border: 1px solid #e6b856 !important;
-    color: #fff6dc !important;
-}
-
-.border-blue-500,
-.focus-within\:border-blue-500:focus-within {
-    border-color: #e6b856 !important;
-}
-
-.focus\:ring-2:focus,
-.focus\:ring-blue-400:focus {
-    box-shadow: 0 0 0 2px rgba(230, 184, 86, 0.7) !important;
-}
-
-#autoJbTimer {
-    border-color: rgba(230, 184, 86, 0.65) !important;
+    background-color: #e8261f !important;
+    color: #ffffff !important;
 }
 
 /* Text Colors */
-.text-white {
-    color: #ffffff;
-}
-
-.text-white\/90 {
-    color: rgba(255, 248, 232, 0.94);
-}
-
-.text-white\/80 {
-    color: rgba(248, 236, 210, 0.85);
-}
-
-.text-white\/70 {
-    color: rgba(238, 222, 190, 0.72);
-}
-
-.text-blue-500 {
-    color: #f4c862 !important;
-}
-
-.text-yellow-200 {
-    color: #fde68a;
-}
-
-.text-yellow-200\/80 {
-    color: rgba(253, 230, 138, 0.85);
-}
+.text-white { color: #f4f4f4; }
+.text-white\/70 { color: #9a9a9a; }
+.text-white\/80 { color: rgba(244, 244, 244, 0.8); }
+.text-white\/90 { color: rgba(244, 244, 244, 0.9); }
+.text-yellow-200 { color: #fde68a; }
+.text-yellow-200\/80 { color: rgba(253, 230, 138, 0.8); }
+.text-gray-600 { color: #9a9a9a; }
+.text-blue-500 { color: #e8261f !important; }
 
 /* Borders */
-.border {
-    border-width: 1px;
-    border-style: solid;
-    border-color: currentColor;
-}
-
-.border-2 {
-    border-width: 2px;
-    border-style: solid;
-    border-color: currentColor;
-}
-
-.border-b {
-    border-bottom-width: 1px;
-    border-bottom-style: solid;
-}
-
-.border-white\/20,
+.border { border-width: 1px; border-style: solid; border-color: currentColor; }
+.border-2 { border-width: 2px; border-style: solid; border-color: currentColor; }
+.border-b { border-bottom-width: 1px; border-bottom-style: solid; }
+.border-white\/20 { border-color: rgba(255, 255, 255, 0.2); }
+.border-blue-500 { border-color: #e8261f !important; }
+.border-yellow-500\/50 { border-color: rgba(234, 179, 8, 0.5); }
+.border-transparent { border-color: transparent; }
 .border-gray-200,
-.border-gray-700 {
-    border-color: rgba(212, 165, 68, 0.30) !important;
+.border-gray-700 { border-color: #242424 !important; }
+
+/* Hover & Focus States */
+.hover\:bg-gray-700:hover { background-color: #1a1a1a !important; }
+.hover\:text-white:hover { color: #ffffff !important; }
+.hover\:bg-white\/10:hover { background-color: rgba(255, 255, 255, 0.1) !important; }
+.hover\:text-gray-600:hover { color: #f4f4f4 !important; }
+.hover\:border-gray-300:hover { border-color: #242424 !important; }
+.hover\:bg-blue-500\/40:hover { background-color: rgba(232, 38, 31, 0.4) !important; }
+
+.focus-within\:border-blue-500:focus-within { border-color: #e8261f !important; }
+.focus\:ring-2:focus,
+.focus\:ring-blue-400:focus { box-shadow: 0 0 0 2px #e8261f !important; }
+
+#autoJbTimer {
+    border-color: #e8261f !important;
 }
 
-.border-transparent {
-    border-color: transparent;
-}
-
-/* Tabs */
-.tabs ul {
-    border-color: rgba(212, 165, 68, 0.35) !important;
-}
-
-.tabs button {
-    border-color: transparent;
-    color: rgba(248, 236, 210, 0.75) !important;
-}
-
+/* Tabs — Exact XeMoNet Red Underline */
+.tabs ul { border-color: #242424 !important; }
+.tabs button { border-color: transparent; color: rgba(244, 244, 244, 0.8); }
 .tabs button[aria-selected="true"] {
-    border-color: #f4c862 !important;
-    color: #f4c862 !important;
-    border-bottom: 2px solid #f4c862 !important;
+    border-color: #e8261f !important;
+    color: #e8261f !important;
+    border-bottom: 1px solid #e8261f !important;
 }
-
 .tabs button:not([aria-selected="true"]):hover {
-    color: #fff6dc !important;
-    border-color: rgba(212, 165, 68, 0.55) !important;
+    color: #f4f4f4 !important;
+    border-color: #242424 !important;
 }
 
-/* Payload Category Badges — Harmonized Royal Palette */
+/* Payload Category Badges — Exact XeMoNet Palette */
 .category-tools {
-    background-color: rgba(212, 165, 68, 0.22) !important;
-    color: #f4c862 !important;
-    border: 1px solid rgba(212, 165, 68, 0.35) !important;
-}
-
-.category-homebrew {
-    background-color: rgba(45, 160, 130, 0.22) !important;
-    color: #6ee7b7 !important;
-    border: 1px solid rgba(110, 231, 183, 0.28) !important;
-}
-
-.category-linux {
-    background-color: rgba(139, 92, 246, 0.22) !important;
-    color: #c4b5fd !important;
-    border: 1px solid rgba(196, 181, 253, 0.28) !important;
+    background-color: rgba(232, 38, 31, 0.18) !important;
+    color: #ff6b66 !important;
+    border: none !important;
 }
 
 .category-advanced {
-    background-color: rgba(181, 43, 67, 0.32) !important;
-    color: #fda4af !important;
-    border: 1px solid rgba(253, 164, 175, 0.30) !important;
+    background-color: rgba(232, 38, 31, 0.18) !important;
+    color: #ff9a96 !important;
+}
+
+.category-linux {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    color: #f4f4f4 !important;
+    border: none !important;
+}
+
+.category-homebrew {
+    background-color: rgba(255, 255, 255, 0.06) !important;
+    color: #9a9a9a !important;
+    border: none !important;
 }
 
 /* Scrollbar */
-::-webkit-scrollbar-track {
-    background-color: transparent;
-}
-
+::-webkit-scrollbar-track { background-color: transparent; }
 ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #e6b856 0%, #b52b43 100%);
+    background: #e8261f;
     border-radius: 10px;
 }
 
-/* Cache Page Progress Bar & Title */
-.cache-title {
-    font-family: "PharaohGold", Georgia, serif;
-    letter-spacing: 3px;
-    color: #f4c862 !important;
-    text-shadow: 0 2px 10px rgba(130, 16, 37, 0.9);
+/* Footer credit */
+#xemo-footer {
+    color: #9a9a9a;
+    font-size: 0.72rem;
+    letter-spacing: 0.03em;
+    text-transform: none;
 }
 
-.cache-subtitle {
-    color: rgba(248, 236, 210, 0.78) !important;
+#xemo-footer a {
+    color: #e8261f;
+    text-decoration: none;
 }
 
-.progress-bar-wrap {
-    background: rgba(212, 165, 68, 0.16) !important;
-    border: 1px solid rgba(212, 165, 68, 0.42);
-}
-
+/* Cache Page Progress Bar */
 .progress-bar-fill {
-    background: linear-gradient(90deg, #b52b43 0%, #e6b856 60%, #fff2b2 100%) !important;
+    background: linear-gradient(90deg, #b3140f, #e8261f) !important;
 }
 
-/* Responsive Mobile Tweaks (matches user's original Anubis breakpoints) */
+/* Responsive Mobile Tweaks */
 @media (max-width: 760px) {
     body {
         background-size: 360px 360px, 100% 100%, 100% 780px !important;
@@ -501,13 +394,8 @@ input[type="checkbox"] {
         opacity: 0.85;
     }
 
-    body::before {
-        left: 0;
-    }
-
-    body::after {
-        right: 0;
-    }
+    body::before { left: 0; }
+    body::after { right: 0; }
 
     #ps-logo-container {
         width: 185px;

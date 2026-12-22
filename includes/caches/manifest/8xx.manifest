@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4-darkoona-pharaoh-1
+# v4-darkoona-xemo-2
 # Generated on 2026-12-21
 
 CACHE:
@@ -127,6 +127,7 @@ CACHE:
 ../../../includes/assets/pharaoh/anubis.png
 ../../../includes/assets/pharaoh/GoldHEN.svg
 ../../../includes/assets/pharaoh/pharaoh.ttf
+../../../includes/css/colors/xemo.css
 
 NETWORK:
 *
