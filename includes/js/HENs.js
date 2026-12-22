@@ -1,34 +1,35 @@
 var GOLDHEN_VERSIONS = {
-    'GHv2.4b19.2':  'goldhen_v2.4b19.2.bin',
-    'GHv2.4b19':    'goldhen_v2.4b19.bin',
     'GHv2.4b18.14': 'goldhen_v2.4b18.14.bin',
     'GHv2.4b18.13': 'goldhen_v2.4b18.13.bin',
     'GHv2.4b18.12': 'goldhen_v2.4b18.12.bin',
     'GHv2.4b18.10': 'goldhen_v2.4b18.10.bin',
+    'GHv2.4b18.9':  'goldhen_v2.4b18.9.bin',
+    // XeMo 14.04-only ports of GoldHEN 2.4b18.13 (b18.13 forward-ported to
+    // 14.04). These are ONLY valid on FW 14.04 -- see isGoldHENVersionAllowed.
+    'GHv2.4b18.13_xemo1404':  'goldhen_v2.4b18.13_xemo1404.bin',
+    'GHv2.4b18.13_port1404':  'goldhen_v2.4b18.13_port1404.bin',
 };
 
-// Match XeMoNet default (v2.4b18.14), while automatically selecting v2.4b19.2 on 14.04 & 6.00-6.70
-var GOLDHEN_DEFAULT      = 'GHv2.4b18.14';
-var GOLDHEN_DEFAULT_1404 = 'GHv2.4b19.2';
-var HEN_BASE_PATH        = './includes/payloads/HEN/';
-var DEFAULT_HEN          = "GoldHEN";
+var GOLDHEN_DEFAULT = 'GHv2.4b18.14'; // [XEMO] b19 (= stock 14.04 build) removed from this host
+// Per-firmware default GoldHEN. On 14.04 we default to the XeMo port.
+var GOLDHEN_DEFAULT_1404 = 'GHv2.4b18.13_xemo1404';
+var HEN_BASE_PATH   = './includes/payloads/HEN/';
+var DEFAULT_HEN     = "GoldHEN";
 
-function fwNumNow() {
-    var v = parseFloat(getPs4FwVersion());
-    return isNaN(v) ? null : v;
-}
+// [XEMO] getPs4FwVersion() returns a STRING ("14.04") - compare as a number.
+function fwNumNow() { var v = parseFloat(getPs4FwVersion()); return isNaN(v) ? null : v; }
 
+// Returns the default GoldHEN version key for the current firmware.
 function goldHenDefaultForFw() {
-    var fw = fwNumNow();
-    if (fw === 14.04 || (fw !== null && fw >= 6.00 && fw <= 6.70)) {
-        return GOLDHEN_DEFAULT_1404;
-    }
+    if (fwNumNow() === 14.04) return GOLDHEN_DEFAULT_1404;
     return GOLDHEN_DEFAULT;
 }
 
 function GoldHEN() {
     var fwDefault = goldHenDefaultForFw();
     var version = storage.getString('GHVer', fwDefault);
+    // A stored version that is not valid for this firmware falls back to the
+    // firmware default (keeps the 14.04-only ports off every other FW).
     if (!GOLDHEN_VERSIONS[version] || !isGoldHENVersionAllowed(version)) {
         version = fwDefault;
     }
@@ -45,30 +46,26 @@ function PS4HEN() {
     storage.session.set('payload_path', HEN_BASE_PATH + PS4HENFile);
 }
 
-function nexHEN() {
-    storage.session.set('payload_path', HEN_BASE_PATH + 'nexHEN-ps4.bin');
+function nexHEN() {   // [XEMO 2026-12-20] the "nexHEN" slot is XeMo HEN
+    storage.session.set('payload_path', HEN_BASE_PATH + 'xemohen.bin');
 }
+function xemoHenAllowed() { var f = fwNumNow(); return f !== null && f >= 5.05 && f <= 14.04; }
 
-function altHenAllowed() {
-    var f = fwNumNow();
-    return f !== null && f >= 5.05 && f <= 14.04;
-}
-
-// Match XeMoNet: GoldHEN or secondary HEN (nexHEN); PS4HEN stays hidden/off
+// [XEMO 2026-12-17] GoldHEN only (owner): PS4HEN / nexHEN are no longer offered or loaded, whatever a browser remembers.
+// [XEMO 2026-12-20] GoldHEN or XeMo HEN (owner); PS4HEN / stock nexHEN stay off.
 function chooseHEN() {
-    if (user.currentJbFlavor === 'nexHEN' && altHenAllowed()) {
-        nexHEN();
-        return;
-    }
+    if (user.currentJbFlavor === 'nexHEN' && xemoHenAllowed()) { nexHEN(); return; }
     user.currentJbFlavor = 'GoldHEN';
     GoldHEN();
 }
 
 function setGoldHENVer(value) {
     var fwDefault = goldHenDefaultForFw();
+    // Run centralized check
     if (!isGoldHENVersionAllowed(value)) {
         alert(window.lang.unsupportedFirmware + user.ps4Fw);
         value = fwDefault;
+        // reset to the firmware default if this firmware doesn't support the choice
         var goldHenRadio = document.querySelector('input[name="goldhen"][value="' + fwDefault + '"]');
         if (goldHenRadio) goldHenRadio.checked = true;
     }
@@ -81,6 +78,8 @@ function setGoldHENVer(value) {
 function loadGoldHENVer() {
     var fwDefault = goldHenDefaultForFw();
     var goldHenVer = storage.getString('GHVer', fwDefault);
+    // Fall back to the firmware default if the stored value is no longer valid
+    // for this firmware (e.g. a 14.04-only XeMo port stored then opened elsewhere)
     if (!GOLDHEN_VERSIONS[goldHenVer] || !isGoldHENVersionAllowed(goldHenVer)) {
         goldHenVer = fwDefault;
     }
@@ -91,28 +90,41 @@ function loadGoldHENVer() {
 function isGoldHENVersionAllowed(version) {
     var fw = fwNumNow();
 
-    if (fw === null) {
-        return true;
+    // The XeMo 14.04 ports are ONLY ever valid on 14.04. Never offered/loaded
+    // on any other firmware.
+    if (version === 'GHv2.4b18.13_xemo1404' || version === 'GHv2.4b18.13_port1404') {
+        return fw === 14.04;
     }
 
-    if (fw >= 14.04) {
-        return version === 'GHv2.4b19.2' || version === 'GHv2.4b19';
+    // On 14.04 ONLY our two XeMo ports are permitted. No stock GoldHEN (not
+    // b19, not any b18.x) is offered or loaded on 14.04.
+    if (fw === 14.04) {
+        return false;
     }
 
+    // Firmware above 14.04 (e.g. 14.05): keep WebKitty's stock behaviour.
+    if (fw > 14.04) {
+        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.13' || version === 'GHv2.4b18.14';
+    }
+
+    // Firmware > 13.00: Only default and v18.12 are allowed
     if (fw > 13.00) {
-        return version === 'GHv2.4b19.2' || version === 'GHv2.4b19' || version === 'GHv2.4b18.14' || version === 'GHv2.4b18.13' || version === 'GHv2.4b18.12';
+        return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.12' || version === 'GHv2.4b18.13' || version === 'GHv2.4b18.14';
     }
 
+    // 6.xx support (not 6.72) starts at goldhen_v2.4b19.bin
     if (fw >= 6.00 && fw <= 6.70) {
-        return version === 'GHv2.4b19.2' || version === 'GHv2.4b19';
+        return false; // [XEMO] only b19 supported 6.00-6.70 and it is removed
     }
 
+    // Default fallback for supported lower firmwares
     return true;
 }
 
 function saveJbFlavor(name, value) {
-    if (value !== 'nexHEN') value = 'GoldHEN';
+    if (value !== 'nexHEN') value = 'GoldHEN';   // [XEMO] GoldHEN or XeMo HEN
     storage.set('jailbreakFlavor', value);
+    // Sync the other radio button
     var otherName = (name === 'hen') ? 'hen2' : 'hen';
     var otherHenRadio = document.querySelector('input[name="' + otherName + '"][value="' + value + '"]');
     if (otherHenRadio) otherHenRadio.checked = true;
@@ -121,7 +133,7 @@ function saveJbFlavor(name, value) {
 }
 
 function loadJbFlavor() {
-    var flavor = storage.getString('jailbreakFlavor', 'GoldHEN');
+    var flavor = storage.getString('jailbreakFlavor', 'GoldHEN');   // [XEMO] GoldHEN or XeMo HEN
     if (flavor !== 'nexHEN') flavor = 'GoldHEN';
     user.currentJbFlavor = flavor;
     var henRadio  = document.querySelector('input[name="hen"][value="' + flavor + '"]');
@@ -130,13 +142,15 @@ function loadJbFlavor() {
     if (hen2Radio) hen2Radio.checked = true;
 }
 
-// Show or hide HEN radio buttons based on firmware support (matching XeMoNet)
+// Show or hide HEN radio buttons based on firmware support
 function updateHenFlavorVisibility(fwVersion) {
     var fwNum = parseFloat(fwVersion);
     if (isNaN(fwNum)) return;
-    var hideGoldHEN = (fwNum > 14.05 || fwNum < 5.05) ? true : false;
-    var hidenexHEN  = (fwNum > 14.04 || fwNum < 5.05);
-    var hidePS4HEN  = true;
+    var hideGoldHEN = (fwNum > 14.04 || fwNum < 5.05 || (fwNum >= 6.00 && fwNum <= 6.70)) ? true : false; // [XEMO] no b19 here
+
+    var hidenexHEN = (fwNum > 14.04 || fwNum < 5.05);   // [XEMO] XeMo HEN 5.05-14.04
+
+    var hidePS4HEN = true;   // [XEMO] GoldHEN only
 
     var goldHenInputInitial = document.getElementById('goldhen-label-initial');
     var goldHenInputExploit = document.getElementById('goldhen-label-exploit');
@@ -154,6 +168,8 @@ function updateHenFlavorVisibility(fwVersion) {
             toggleVisibility(goldHenInputExploit.id, !hideGoldHEN);
             toggleVisibility(goldHenVersionSelector.id, !hideGoldHEN);
         }
+
+        // [XEMO] no switch to PS4HEN any more: this firmware just has no GoldHEN here
     }
 
     if (nexHENInputInitial) toggleVisibility(nexHENInputInitial.id, !hidenexHEN);
@@ -161,4 +177,16 @@ function updateHenFlavorVisibility(fwVersion) {
 
     if (PS4HENInputInitial) toggleVisibility(PS4HENInputInitial.id, !hidePS4HEN);
     if (PS4HENInputExploit) toggleVisibility(PS4HENInputExploit.id, !hidePS4HEN);
+
+    // On 14.04 ONLY the XeMo ports are offered: show #goldhen-1404-only and
+    // hide all stock GoldHEN version radios. Every other firmware is unchanged
+    // (stock versions shown, XeMo ports hidden).
+    var _pp = document.getElementById('proPortBox');
+    if (_pp) _pp.style.display = (fwNum === 14.04) ? 'block' : 'none';   // [XEMO] PS4 Pro option on 14.04 only
+    if (document.getElementById('goldhen-1404-only')) {
+        toggleVisibility('goldhen-1404-only', fwNum === 14.04);
+    }
+    if (document.getElementById('goldhen-stock-versions')) {
+        toggleVisibility('goldhen-stock-versions', fwNum !== 14.04);
+    }
 }

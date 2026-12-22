@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4-darkoona-xemo-2
+# v4-darkoona-xemohen-3
 # Generated on 2026-12-10
 
 CACHE:
@@ -73,7 +73,7 @@ CACHE:
 ../../../includes/payloads/HEN/goldhen_v2.4b18.12.bin
 ../../../includes/payloads/HEN/PS4HEN-474.bin
 ../../../includes/payloads/HEN/PS4HEN.bin
-../../../includes/payloads/HEN/nexHEN-ps4.bin
+../../../includes/payloads/HEN/xemohen.bin
 ../../../includes/payloads/Legacy/ps4-disable-updates-legacy.bin
 ../../../includes/payloads/Legacy/ps4-enable-browser-legacy.bin
 ../../../includes/payloads/Legacy/ps4-ftp-legacy.bin

@@ -148,7 +148,7 @@
                         class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
                         <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
                             class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
-                        <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
+                        <span class="text-lg font-semibold text-white/90 select-none">XeMo HEN</span>
                     </label>
                 </div>
             </div>
@@ -213,7 +213,7 @@
                             class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
                             <input type="radio" name="hen2" value="nexHEN" class="accent-blue-500 w-4 h-4 ml-2"
                                 onchange="saveJbFlavor(this.name, this.value)">
-                            <span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
+                            <span class="text-base font-semibold text-white/90 select-none">XeMo HEN</span>
                         </label>
                     </div>
                     <div id="exploitActions">
@@ -511,37 +511,44 @@
             <div id="chooseGoldHEN" class="mb-4">
                 <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
                 <div class="radio-group space-y-2">
-                    <label class="flex items-center text-white/80">
-                        <input type="radio" name="goldhen" value="GHv2.4b19.2" onchange="setGoldHENVer(this.value);">
-                        <p>GoldHEN v2.4b19.2 - </p>
-                        <pre id="latestVer"> Latest</pre>
-                    </label>
-                    <details>
-                        <summary>Other versions</summary>
+                    <div id="goldhen-1404-only" class="hidden space-y-2">
                         <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b19" onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b19</p>
+                            <input type="radio" name="goldhen" value="GHv2.4b18.13_xemo1404" onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.13 (XeMo 14.04) - </p>
+                            <pre id="latestVer"> Latest</pre>
                         </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.14</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.13"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.13</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.12"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.12</p>
-                        </label>
-                        <label class="flex items-center text-white/80">
-                            <input type="radio" name="goldhen" value="GHv2.4b18.10"
-                                onchange="setGoldHENVer(this.value);">
-                            <p>GoldHEN v2.4b18.10</p>
-                        </label>
-                    </details>
+                        <div id="proPortBox" style="display: none;">
+                            <label class="flex items-center text-white/80">
+                                <input type="radio" name="goldhen" value="GHv2.4b18.13_port1404" onchange="setGoldHENVer(this.value);">
+                                <p>GoldHEN v2.4b18.13 (Port 14.04 — PS4 Pro)</p>
+                            </label>
+                        </div>
+                    </div>
+                    <div id="goldhen-stock-versions">
+                        <details>
+                            <summary>Other versions</summary>
+                            <label class="flex items-center text-white/80">
+                                <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
+                                <p>GoldHEN v2.4b18.14</p>
+                            </label>
+                            <label class="flex items-center text-white/80">
+                                <input type="radio" name="goldhen" value="GHv2.4b18.13" onchange="setGoldHENVer(this.value);">
+                                <p>GoldHEN v2.4b18.13</p>
+                            </label>
+                            <label class="flex items-center text-white/80">
+                                <input type="radio" name="goldhen" value="GHv2.4b18.12" onchange="setGoldHENVer(this.value);">
+                                <p>GoldHEN v2.4b18.12</p>
+                            </label>
+                            <label class="flex items-center text-white/80">
+                                <input type="radio" name="goldhen" value="GHv2.4b18.10" onchange="setGoldHENVer(this.value);">
+                                <p>GoldHEN v2.4b18.10</p>
+                            </label>
+                            <label class="flex items-center text-white/80">
+                                <input type="radio" name="goldhen" value="GHv2.4b18.9" onchange="setGoldHENVer(this.value);">
+                                <p>GoldHEN v2.4b18.9</p>
+                            </label>
+                        </details>
+                    </div>
                 </div>
             </div>
             <div id="chooseExploitChain" class="mb-4">
