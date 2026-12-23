@@ -1,4 +1,5 @@
 var GOLDHEN_VERSIONS = {
+    'GHv2.4b19.3':  'goldhen_v2.4b19.3.bin',
     'GHv2.4b18.14': 'goldhen_v2.4b18.14.bin',
     'GHv2.4b18.13': 'goldhen_v2.4b18.13.bin',
     'GHv2.4b18.12': 'goldhen_v2.4b18.12.bin',
@@ -10,8 +11,8 @@ var GOLDHEN_VERSIONS = {
     'GHv2.4b18.13_port1404':  'goldhen_v2.4b18.13_port1404.bin',
 };
 
-var GOLDHEN_DEFAULT = 'GHv2.4b18.14'; // [XEMO] b19 (= stock 14.04 build) removed from this host
-// Per-firmware default GoldHEN. On 14.04 we default to the XeMo port.
+var GOLDHEN_DEFAULT = 'GHv2.4b18.14';
+// Per-firmware default GoldHEN. On 14.04 we default to the XeMo port (v2.4b19.3 also selectable).
 var GOLDHEN_DEFAULT_1404 = 'GHv2.4b18.13_xemo1404';
 var HEN_BASE_PATH   = './includes/payloads/HEN/';
 var DEFAULT_HEN     = "GoldHEN";
@@ -21,7 +22,9 @@ function fwNumNow() { var v = parseFloat(getPs4FwVersion()); return isNaN(v) ? n
 
 // Returns the default GoldHEN version key for the current firmware.
 function goldHenDefaultForFw() {
-    if (fwNumNow() === 14.04) return GOLDHEN_DEFAULT_1404;
+    var fw = fwNumNow();
+    if (fw === 14.04) return GOLDHEN_DEFAULT_1404;
+    if (fw !== null && fw >= 6.00 && fw <= 6.70) return 'GHv2.4b19.3';
     return GOLDHEN_DEFAULT;
 }
 
@@ -96,8 +99,12 @@ function isGoldHENVersionAllowed(version) {
         return fw === 14.04;
     }
 
-    // On 14.04 ONLY our two XeMo ports are permitted. No stock GoldHEN (not
-    // b19, not any b18.x) is offered or loaded on 14.04.
+    // GoldHEN v2.4b19.3 supports all GoldHEN firmwares including 6.00-6.70 and 14.04.
+    if (version === 'GHv2.4b19.3') {
+        return fw === null || (fw >= 5.05 && fw <= 14.05);
+    }
+
+    // On 14.04 ONLY the two XeMo ports and v2.4b19.3 are permitted.
     if (fw === 14.04) {
         return false;
     }
@@ -107,14 +114,14 @@ function isGoldHENVersionAllowed(version) {
         return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.13' || version === 'GHv2.4b18.14';
     }
 
-    // Firmware > 13.00: Only default and v18.12 are allowed
+    // Firmware > 13.00: Only default and v18.12+ are allowed
     if (fw > 13.00) {
         return version === GOLDHEN_DEFAULT || version === 'GHv2.4b18.12' || version === 'GHv2.4b18.13' || version === 'GHv2.4b18.14';
     }
 
-    // 6.xx support (not 6.72) starts at goldhen_v2.4b19.bin
+    // 6.00-6.70 support requires v2.4b19.3
     if (fw >= 6.00 && fw <= 6.70) {
-        return false; // [XEMO] only b19 supported 6.00-6.70 and it is removed
+        return false;
     }
 
     // Default fallback for supported lower firmwares
@@ -146,7 +153,7 @@ function loadJbFlavor() {
 function updateHenFlavorVisibility(fwVersion) {
     var fwNum = parseFloat(fwVersion);
     if (isNaN(fwNum)) return;
-    var hideGoldHEN = (fwNum > 14.04 || fwNum < 5.05 || (fwNum >= 6.00 && fwNum <= 6.70)) ? true : false; // [XEMO] no b19 here
+    var hideGoldHEN = (fwNum > 14.05 || fwNum < 5.05) ? true : false;
 
     var hidenexHEN = (fwNum > 14.04 || fwNum < 5.05);   // [XEMO] XeMo HEN 5.05-14.04
 

@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v4-darkoona-xemohen-3
+# v4-darkoona-b19.3-4
 # Generated on 2026-12-21
 
 CACHE:
@@ -100,6 +100,7 @@ CACHE:
 ../../../includes/assets/pharaoh/GoldHEN.svg
 ../../../includes/assets/pharaoh/pharaoh.ttf
 ../../../includes/css/colors/xemo.css
+../../../includes/payloads/HEN/goldhen_v2.4b19.3.bin
 
 NETWORK:
 *
